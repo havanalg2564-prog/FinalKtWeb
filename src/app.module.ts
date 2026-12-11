@@ -5,9 +5,9 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
 import { CategoriesModule } from './categories/categories.module';
-import { PrioritiesModule } from './priorities/priorities.module';
-import { TicketsModule } from './tickets/tickets.module';
-import { MessagesModule } from './messages/messages.module';
+import { StatusesModule } from './statuses/statuses.module';
+import { ListingsModule } from './listings/listings.module';
+import { ChatsModule } from './chats/chats.module';
 
 @Module({
   imports: [
@@ -20,7 +20,7 @@ import { MessagesModule } from './messages/messages.module';
         port: Number(config.get<string>('DB_PORT')) || 5432,
         username: config.get<string>('DB_USERNAME') ?? 'postgres',
         password: config.get<string>('DB_PASSWORD') ?? 'secret',
-        database: config.get<string>('DB_NAME') ?? 'helpdesk',
+        database: config.get<string>('DB_NAME') ?? 'ads',
         autoLoadEntities: true,
         synchronize: false,
         logging: true,
@@ -35,9 +35,9 @@ import { MessagesModule } from './messages/messages.module';
     AuthModule,
     UsersModule,
     CategoriesModule,
-    PrioritiesModule,
-    TicketsModule,
-    MessagesModule,
+    StatusesModule,
+    ListingsModule,
+    ChatsModule,
   ],
 })
 export class AppModule {}

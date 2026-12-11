@@ -1,7 +1,7 @@
 import { Type } from 'class-transformer';
-import { IsInt, IsNotEmpty, IsString, MinLength } from 'class-validator';
+import { IsInt, IsNotEmpty, IsNumber, IsString, Min, MinLength } from 'class-validator';
 
-export class CreateTicketDto {
+export class CreateListingDto {
   @IsString()
   @IsNotEmpty()
   @MinLength(3)
@@ -12,10 +12,11 @@ export class CreateTicketDto {
   description: string;
 
   @Type(() => Number)
-  @IsInt()
-  categoryId: number;
+  @IsNumber()
+  @Min(0)
+  price: number;
 
   @Type(() => Number)
   @IsInt()
-  priorityId: number;
+  categoryId: number;
 }

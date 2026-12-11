@@ -1,5 +1,5 @@
 import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm';
-import { Ticket } from '../tickets/ticket.entity';
+import { Listing } from '../listings/listing.entity';
 
 @Entity('categories')
 export class Category {
@@ -12,6 +12,6 @@ export class Category {
   @Column({ type: 'varchar', nullable: true })
   description: string | null;
 
-  @OneToMany(() => Ticket, (ticket) => ticket.category)
-  tickets: Ticket[];
+  @OneToMany(() => Listing, (listing) => listing.category)
+  listings: Listing[];
 }

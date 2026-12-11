@@ -5,10 +5,7 @@ export class InitSchema1700000000000 implements MigrationInterface {
 
   public async up(queryRunner: QueryRunner): Promise<void> {
     await queryRunner.query(
-      `CREATE TYPE "users_role_enum" AS ENUM ('client', 'agent', 'admin')`,
-    );
-    await queryRunner.query(
-      `CREATE TYPE "tickets_status_enum" AS ENUM ('open', 'in_progress', 'resolved', 'closed')`,
+      `CREATE TYPE "users_role_enum" AS ENUM ('seller', 'buyer', 'moderator', 'admin')`,
     );
 
     await queryRunner.query(`
@@ -17,7 +14,7 @@ export class InitSchema1700000000000 implements MigrationInterface {
         "email" character varying NOT NULL UNIQUE,
         "password" character varying NOT NULL,
         "name" character varying NOT NULL,
-        "role" "users_role_enum" NOT NULL DEFAULT 'client',
+        "role" "users_role_enum" NOT NULL DEFAULT 'buyer',
         "createdAt" TIMESTAMP NOT NULL DEFAULT now()
       )
     `);
@@ -31,39 +28,36 @@ export class InitSchema1700000000000 implements MigrationInterface {
     `);
 
     await queryRunner.query(`
-      CREATE TABLE "priorities" (
+      CREATE TABLE "statuses" (
         "id" SERIAL PRIMARY KEY,
         "name" character varying NOT NULL UNIQUE,
-        "level" integer NOT NULL DEFAULT 1
+        "description" character varying
       )
     `);
 
     await queryRunner.query(`
-      CREATE TABLE "tickets" (
+      CREATE TABLE "listings" (
         "id" SERIAL PRIMARY KEY,
         "title" character varying NOT NULL,
         "description" text NOT NULL,
-        "status" "tickets_status_enum" NOT NULL DEFAULT 'open',
-        "clientId" integer NOT NULL,
-        "agentId" integer,
+        "price" numeric(12,2) NOT NULL,
+        "statusId" integer NOT NULL,
+        "sellerId" integer NOT NULL,
         "categoryId" integer NOT NULL,
-        "priorityId" integer NOT NULL,
         "createdAt" TIMESTAMP NOT NULL DEFAULT now(),
         "updatedAt" TIMESTAMP NOT NULL DEFAULT now(),
-        CONSTRAINT "FK_tickets_client" FOREIGN KEY ("clientId") REFERENCES "users"("id"),
-        CONSTRAINT "FK_tickets_agent" FOREIGN KEY ("agentId") REFERENCES "users"("id"),
-        CONSTRAINT "FK_tickets_category" FOREIGN KEY ("categoryId") REFERENCES "categories"("id"),
-        CONSTRAINT "FK_tickets_priority" FOREIGN KEY ("priorityId") REFERENCES "priorities"("id")
+        CONSTRAINT "FK_listings_status" FOREIGN KEY ("statusId") REFERENCES "statuses"("id"),
+        CONSTRAINT "FK_listings_seller" FOREIGN KEY ("sellerId") REFERENCES "users"("id"),
+        CONSTRAINT "FK_listings_category" FOREIGN KEY ("categoryId") REFERENCES "categories"("id")
       )
     `);
   }
 
   public async down(queryRunner: QueryRunner): Promise<void> {
-    await queryRunner.query(`DROP TABLE "tickets"`);
-    await queryRunner.query(`DROP TABLE "priorities"`);
+    await queryRunner.query(`DROP TABLE "listings"`);
+    await queryRunner.query(`DROP TABLE "statuses"`);
     await queryRunner.query(`DROP TABLE "categories"`);
     await queryRunner.query(`DROP TABLE "users"`);
-    await queryRunner.query(`DROP TYPE "tickets_status_enum"`);
     await queryRunner.query(`DROP TYPE "users_role_enum"`);
   }
 }

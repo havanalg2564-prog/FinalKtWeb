@@ -36,7 +36,7 @@ export class CategoriesController {
   }
 
   @Post()
-  @Roles(Role.Agent, Role.Admin)
+  @Roles(Role.Moderator, Role.Admin)
   create(@Body() categoryData: CreateCategoryDto) {
     return this.categoriesService.create(categoryData);
   }

@@ -1,6 +1,6 @@
 import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm';
 import { Role } from './role.enum';
-import { Ticket } from '../tickets/ticket.entity';
+import { Listing } from '../listings/listing.entity';
 
 @Entity('users')
 export class User {
@@ -16,15 +16,12 @@ export class User {
   @Column()
   name: string;
 
-  @Column({ type: 'enum', enum: Role, default: Role.Client })
+  @Column({ type: 'enum', enum: Role, default: Role.Buyer })
   role: Role;
 
   @Column({ type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
   createdAt: Date;
 
-  @OneToMany(() => Ticket, (ticket) => ticket.client)
-  clientTickets: Ticket[];
-
-  @OneToMany(() => Ticket, (ticket) => ticket.agent)
-  agentTickets: Ticket[];
+  @OneToMany(() => Listing, (listing) => listing.seller)
+  listings: Listing[];
 }
