@@ -1,13 +1,12 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Document } from 'mongoose';
-import { Attachment, AttachmentSchema } from './attachment.schema';
 
-export type MessageDocument = Message & Document;
+export type ChatMessageDocument = ChatMessage & Document;
 
 @Schema({ timestamps: true })
-export class Message {
+export class ChatMessage {
   @Prop({ required: true, index: true })
-  ticketId: number;
+  listingId: number;
 
   @Prop({ required: true })
   authorId: number;
@@ -17,9 +16,8 @@ export class Message {
 
   @Prop({ required: true })
   text: string;
-
-  @Prop({ type: [AttachmentSchema], default: [] })
-  attachments: Attachment[];
 }
 
-export const MessageSchema = SchemaFactory.createForClass(Message);
+export const ChatMessageSchema = SchemaFactory.createForClass(ChatMessage);
+
+ChatMessageSchema.index({ listingId: 1, createdAt: 1 });

@@ -16,8 +16,8 @@ async function bootstrap() {
   );
 
   const swaggerConfig = new DocumentBuilder()
-    .setTitle('Helpdesk API')
-    .setDescription('Служба поддержки — REST API')
+    .setTitle('Ads Platform API')
+    .setDescription('Платформа объявлений — REST API')
     .setVersion('1.0')
     .addBearerAuth()
     .build();

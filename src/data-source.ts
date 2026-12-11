@@ -9,7 +9,7 @@ export default new DataSource({
   port: Number(process.env.DB_PORT) || 5432,
   username: process.env.DB_USERNAME ?? 'postgres',
   password: process.env.DB_PASSWORD ?? 'secret',
-  database: process.env.DB_NAME ?? 'helpdesk',
+  database: process.env.DB_NAME ?? 'ads',
   entities: ['dist/**/*.entity.js'],
   migrations: ['dist/migrations/*.js'],
 });
